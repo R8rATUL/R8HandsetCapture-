@@ -49,41 +49,6 @@ Feature| Description
 🛡️ CRC32| Transport frame integrity verification
 ⚙️ State Machine| Structured firmware state management
 
----
-
-🧩 System Architecture
-
-The project follows a modular source-code structure.
-
-HandshakeCapture/
-│
-├── include/
-│   ├── capabilities.h
-│   ├── config.h
-│   ├── scanner.h
-│   ├── injector.h
-│   ├── protocol.h
-│   ├── state_machine.h
-│   ├── telemetry.h
-│   └── transport.h
-│
-├── src/
-│   ├── config_store.cpp
-│   ├── scanner.cpp
-│   ├── injector.cpp
-│   ├── protocol.cpp
-│   ├── state_machine.cpp
-│   ├── telemetry.cpp
-│   ├── transport.cpp
-│   └── main.cpp
-│
-├── .github/
-│   └── workflows/
-│       └── build-bins.yml
-│
-├── platformio.ini
-└── README.md
-
 📂 Core Modules
 
 1. capabilities.h
