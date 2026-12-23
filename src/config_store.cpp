@@ -75,9 +75,7 @@ ConfigStore::ConfigStore() { capcfg::fillDefaultConfig(config_); }
 
 bool ConfigStore::begin() {
   capcfg::fillDefaultConfig(config_);
-  if (!EEPROM.begin(sizeof(StoredBlob))) {
-    return false;
-  }
+  EEPROM.begin(sizeof(StoredBlob));
 
   StoredBlob blob;
   EEPROM.get(0, blob);
