@@ -1,0 +1,42 @@
+name: build-bins
+
+on:
+  workflow_dispatch:
+  push:
+
+jobs:
+  build:
+    name: ${{ matrix.env }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        env:
+          - esp32dev
+          - esp8266
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Install PlatformIO
+        run: python -m pip install --upgrade platformio
+
+      - name: Build ${{ matrix.env }}
+        run: pio run -e ${{ matrix.env }}
+
+      - name: Collect firmware.bin
+        run: |
+          mkdir -p "artifacts/${{ matrix.env }}"
+          cp ".pio/build/${{ matrix.env }}/firmware.bin" "artifacts/${{ matrix.env }}/firmware.bin"
+
+      - name: Upload firmware artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: firmware-${{ matrix.env }}
+          path: artifacts/${{ matrix.env }}/firmware.bin
+          if-no-files-found: error
