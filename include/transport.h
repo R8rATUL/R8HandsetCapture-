@@ -1,9 +1,16 @@
 #pragma once
 
 #include <Arduino.h>
-#include <WiFi.h>
 #include <stddef.h>
 #include <stdint.h>
+
+#if defined(ESP32) || defined(CAP_PLATFORM_ESP32)
+#include <WiFi.h>
+#elif defined(ESP8266) || defined(CAP_PLATFORM_ESP8266)
+#include <ESP8266WiFi.h>
+#else
+#error "HandshakeCapture requires ESP32 or ESP8266"
+#endif
 
 #include "capabilities.h"
 #include "config.h"
