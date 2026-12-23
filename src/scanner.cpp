@@ -1,7 +1,12 @@
 #include "scanner.h"
 
-#include <WiFi.h>
 #include <string.h>
+
+#if defined(ESP32) || defined(CAP_PLATFORM_ESP32)
+#include <WiFi.h>
+#elif defined(ESP8266) || defined(CAP_PLATFORM_ESP8266)
+#include <ESP8266WiFi.h>
+#endif
 
 #if CAP_PLATFORM_ESP32
 #include "esp_wifi.h"
